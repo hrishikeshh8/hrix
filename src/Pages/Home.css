@@ -1,0 +1,207 @@
+
+
+
+/* Mobile-first CSS for Home page */
+
+/* Base styles (mobile) */
+.HomeContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.Content {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    font-family: "Geom", sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    padding: 0 10px;
+}
+
+span {
+    font-family: "Geom", sans-serif;
+    font-size: 28px;
+    background-image: -webkit-linear-gradient(360deg, rgb(236, 155, 34) 0%, rgb(243, 96, 11) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.subHome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.Subcon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    gap: 1em;
+}
+
+.Typewriter__wrapper {
+    /* font-size: 10px; */
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 200px;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 10px 25px 30px rgba(122, 122, 122, 0.3);
+    margin: 0 auto;
+}
+
+.wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: space-between;
+    animation: slide 16s infinite;
+}
+ 
+@keyframes slide{
+    0%{
+        transform: translateX(-0);
+    }
+     
+    20%{
+        transform: translateX(-100%)  
+    }
+    25%{
+        transform: translateX(-100%) 
+    }
+    50%{
+        transform:translateX(-200%) 
+    }
+    55%{
+        transform:translateX(-200%) 
+    }
+    80%{
+        transform:translateX(-300%) 
+    }
+    85%{
+        transform:translateX(-300%) 
+    }
+    100%{
+        transform:translateX(-400%) 
+    }
+    105%{
+        transform:translateX(-400%) 
+    }   
+} 
+img{
+    width: 100%;
+ 
+}
+
+/* Tablet and larger screens */
+@media (min-width: 768px) {
+    .HomeContainer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        height: 100vh;
+        padding: 40px;
+    }
+
+    .Content {
+        width: 50%;
+        padding: 40px;
+        text-align: left;
+    }
+
+    h1, span {
+        font-size: 48px;
+    }
+
+    .subHome {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .Subcon {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+        width: 45%;
+        max-width: none;
+        height: 200px;
+        margin-right: 20px;
+        margin-bottom: 0;
+    }
+
+    .Typewriter__wrapper {
+        font-size: 36px;
+    }
+
+    .container {
+        max-width: 150px;
+        height: 150px;
+    }
+}
+
+/* Desktop and larger */
+@media (min-width: 1024px) {
+    .Content {
+        width: 40%;
+    }
+
+    h1, span {
+        font-size: 56px;
+        line-height: 50px;
+    }
+
+    .Subcon {
+        width: 35rem;
+        height: 13rem;
+        margin-right: 10px;
+    }
+
+    .Typewriter__wrapper {
+        font-size: 50px;
+        margin-left: 10px;
+    }
+
+    .container {
+        width: 10rem;
+        height: 10rem;
+    }
+}
+
+ 

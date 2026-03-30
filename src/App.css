@@ -1,0 +1,48 @@
+ 
+
+ /* Mobile-first CSS for App */
+
+/* Base styles (mobile) */
+.App {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: fit-content;
+    /* background-color: black; */
+    padding: 20px;
+    box-sizing: border-box;
+    width: fit-content;
+}
+
+/* Ensure full width on mobile */
+.App * {
+    box-sizing: border-box;
+}
+
+/* Tablet and larger screens */
+@media (min-width: 768px) {
+    .App {
+        padding: 40px;
+    }
+}
+
+/* Desktop and larger */
+@media (min-width: 1024px) {
+    .App {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 40px;
+    }
+}
+
+/* Large desktop */
+@media (min-width: 1440px) {
+    .App {
+        padding: 80px 60px;
+    }
+}
+
+ 

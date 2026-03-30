@@ -1,0 +1,340 @@
+/* ===== PERFECT MOBILE-FIRST SERVICES CARD ===== */
+
+/* ===== BASE STYLES ===== */
+body {
+  background: #000;
+  font-family: "Sansation", sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== MOBILE STYLES (320px - 767px) ===== */
+.card-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 280px;
+  margin: 50px auto 60px;
+  padding: 0 16px;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Outer glow effect - perfectly centered */
+.card-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  background: radial-gradient(circle 160px at var(--mouse-x) var(--mouse-y),
+    rgba(255, 102, 0, 0.12), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 24px;
+}
+
+.card-wrapper:hover::before {
+  opacity: 1;
+}
+
+/* Background decorative layers - perfectly aligned */
+.bg-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 102, 0, 0.25);
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg,
+    rgba(255, 102, 0, 0.08) 0%,
+    rgba(255, 51, 0, 0.08) 100%);
+}
+
+.bg-layer.two {
+  transform: translate(-50%, -50%) rotate(1deg);
+  opacity: 0.7;
+  border-color: rgba(255, 102, 0, 0.35);
+}
+
+/* Main card - perfectly centered */
+.card {
+  position: relative;
+  border-radius: 20px;
+  padding: 30px 24px;
+  z-index: 3;
+  background: linear-gradient(135deg,
+    #ff6600 0%,
+    #ff8533 30%,
+    #ff5100 70%,
+    #cc3300 100%);
+  color: #ffffff;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateZ(0);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow:
+    0 12px 35px rgba(255, 102, 0, 0.25),
+    0 5px 15px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+}
+
+/* Inner highlight effect - perfectly positioned */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle 140px at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card-wrapper:hover .card::before {
+  opacity: 1;
+}
+
+/* Hover effects - smooth and elegant */
+.card:hover {
+  transform: rotateX(2deg) rotateY(2deg) scale(1.02);
+  box-shadow:
+    0 25px 60px rgba(255, 102, 0, 0.35),
+    0 12px 30px rgba(0, 0, 0, 0.15),
+    0 0 40px rgba(255, 102, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.card-wrapper:hover .bg-layer.two {
+  transform: translate(-50%, -50%) rotate(3deg) scale(1.01);
+  opacity: 0.9;
+}
+
+/* Typography - perfectly aligned */
+.card h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  position: relative;
+  z-index: 2;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  max-width: 280px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 400;
+  word-spacing: 0.5px;
+}
+
+/* ===== TABLET STYLES (768px - 1023px) ===== */
+@media (min-width: 768px) {
+  .card-wrapper {
+    max-width: 480px;
+    height: 340px;
+    margin: 70px auto 80px;
+    padding: 0 24px;
+  }
+
+  .card {
+    padding: 40px 32px;
+  }
+
+  .card h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .card p {
+    font-size: 18px;
+    max-width: 380px;
+    line-height: 1.65;
+  }
+
+  .card-wrapper::before {
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    background: radial-gradient(circle 220px at var(--mouse-x) var(--mouse-y),
+      rgba(255, 102, 0, 0.15), transparent 65%);
+  }
+
+  .card::before {
+    background: radial-gradient(circle 180px at var(--mouse-x) var(--mouse-y),
+      rgba(255, 255, 255, 0.25), transparent 75%);
+  }
+
+  .card:hover {
+    transform: rotateX(3deg) rotateY(3deg) scale(1.03);
+  }
+}
+
+/* ===== DESKTOP STYLES (1024px - 1199px) ===== */
+@media (min-width: 1024px) {
+  .card-wrapper {
+    max-width: 560px;
+    height: 380px;
+    margin: 90px auto 100px;
+    padding: 0 32px;
+  }
+
+  .bg-layer.two {
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    transform: translate(-50%, -50%) rotate(2deg);
+    
+    
+  }
+
+  .card {
+    padding: 50px 40px;
+  }
+
+  .card h2 {
+    font-size: 36px;
+    margin-bottom: 24px;
+  }
+
+  .card p {
+    font-size: 20px;
+    max-width: 420px;
+    line-height: 1.7;
+  }
+
+  .card-wrapper::before {
+    width: calc(100% + 100px);
+    height: calc(100% + 100px);
+    background: radial-gradient(circle 280px at var(--mouse-x) var(--mouse-y),
+      rgba(255, 102, 0, 0.18), transparent 65%);
+  }
+
+  .card::before {
+    background: radial-gradient(circle 200px at var(--mouse-x) var(--mouse-y),
+      rgba(255, 255, 255, 0.3), transparent 75%);
+  }
+
+  .card:hover {
+    transform: rotateX(4deg) rotateY(4deg) scale(1.04);
+  }
+
+  .card-wrapper:hover .bg-layer.two {
+    transform: translate(-50%, -50%) rotate(6deg) scale(1.02);
+  }
+}
+
+/* ===== LARGE DESKTOP STYLES (1200px+) ===== */
+@media (min-width: 1200px) {
+  .card-wrapper {
+    max-width: 640px;
+    height: 420px;
+    margin: 100px auto 120px;
+  }
+
+  .card {
+    padding: 60px 48px;
+  }
+
+  .card h2 {
+    font-size: 40px;
+    margin-bottom: 28px;
+  }
+
+  .card p {
+    font-size: 22px;
+    max-width: 480px;
+  }
+
+  .card-wrapper::before {
+    background: radial-gradient(circle 320px at var(--mouse-x) var(--mouse-y),
+      rgba(255, 102, 0, 0.2), transparent 65%);
+  }
+
+  .card::before {
+    background: radial-gradient(circle 240px at var(--mouse-x) var(--mouse-y),
+      rgba(255, 255, 255, 0.35), transparent 75%);
+  }
+}
+
+/* ===== ULTRA-WIDE DESKTOP (1600px+) ===== */
+@media (min-width: 1600px) {
+  .card-wrapper {
+    max-width: 720px;
+    height: 460px;
+  }
+
+  .card h2 {
+    font-size: 44px;
+  }
+
+  .card p {
+    font-size: 24px;
+    max-width: 520px;
+  }
+}
+
+/* ===== ACCESSIBILITY & PERFORMANCE ===== */
+@media (prefers-reduced-motion: reduce) {
+  .card-wrapper::before,
+  .card::before,
+  .card,
+  .bg-layer {
+    transition: none !important;
+  }
+
+  .card:hover {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    border: 2px solid #ff6600;
+  }
+
+  .bg-layer {
+    border-width: 2px;
+  }
+}
+
+/* Focus management */
+.card:focus {
+  outline: 3px solid #ff6600;
+  outline-offset: 4px;
+}
